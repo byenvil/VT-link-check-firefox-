@@ -1,0 +1,34 @@
+{
+  "manifest_version": 2,
+  "name": "VT Link Checker (Firefox)",
+  "version": "1.0.0",
+  "description": "Проверка ссылок через VirusTotal API v3 из контекстного меню + UI на странице.",
+  "permissions": [
+    "storage",
+    "contextMenus",
+    "tabs",
+    "https://www.virustotal.com/*",
+    "<all_urls>"
+  ],
+  "background": {
+    "scripts": ["background.js"],
+    "persistent": false
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content_ui.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "vt-link-checker-firefox@byenvil",
+      "strict_min_version": "109.0"
+    }
+  }
+}
